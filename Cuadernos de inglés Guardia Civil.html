@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadernos de inglés Guardia Civil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Una sola pantalla: cabecera fina, dos cuadernos de espiral abiertos lado a lado y una fila de pósits con las fichas pendientes */
+:root{
+  --green:#174D2E; --green-2:#1F7A45; --orange:#F28C1E; --orange-d:#A85A06;
+  --desk:#E7E1D4; --paper:#FFFDF6; --ink:#1B2A21; --muted:#5E6B62; --rule:#C7DAE8; --margin:#E59A9A;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --line:clamp(22px,3.4vh,31px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;display:flex;flex-direction:column;
+  background-image:repeating-linear-gradient(90deg,rgba(120,100,70,.035) 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 140px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+header{background:var(--green);color:#fff;padding:12px clamp(16px,3vw,40px);box-shadow:0 2px 0 #0F3820;flex:none}
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;max-width:1360px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px}
+.w{font-family:var(--f-display);font-weight:700;font-size:24px;letter-spacing:-.5px;line-height:1}
+.w b{font-weight:700;color:var(--orange)}
+.t{font-size:11px;color:#BFD8C8;margin-top:3px;white-space:nowrap}
+.ttl{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-left:1px solid rgba(255,255,255,.2);padding-left:24px}
+.eyebrow{font-family:var(--f-display);font-weight:500;letter-spacing:1.6px;text-transform:uppercase;font-size:12px;color:#F7B266}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,2.6vw,30px);line-height:1.05;margin:0;letter-spacing:-.4px}
+.hint{margin:0;color:#D6E8DC;max-width:40ch;font-size:14px;text-align:right}
+main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:clamp(14px,2.6vh,28px) clamp(16px,3vw,40px) clamp(10px,1.8vh,18px);display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:clamp(14px,2.6vh,26px)}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);min-height:0}
+/* cuaderno abierto */
+.nb{display:grid;grid-template-columns:minmax(0,.86fr) 30px minmax(0,1.14fr);filter:drop-shadow(0 12px 16px rgba(60,45,20,.22)) drop-shadow(0 2px 3px rgba(60,45,20,.18));transition:transform .25s ease;min-height:0}
+.nb:hover{transform:translateY(-3px)}
+.nb.o{transform:rotate(.5deg)}
+.nb.o:hover{transform:rotate(.5deg) translateY(-3px)}
+.cover{background:var(--green);border-radius:12px 4px 4px 12px;padding:clamp(14px,2.4vh,24px) 18px;position:relative;color:#fff;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 6px)}
+.cover::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(255,255,255,.22);border-radius:8px 2px 2px 8px;pointer-events:none}
+.nb.o .cover{background-color:var(--orange);color:#3A1E00}
+.nb.o .cover::after{border-color:rgba(58,30,0,.25)}
+.brand{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.brand .w{font-size:19px}
+.brand .t{font-size:10px}
+.nb.o .brand .w b{color:#fff}
+.nb.o .brand .t{color:#6B3A07}
+.label{background:#FFFEF9;color:var(--ink);border-radius:6px;padding:12px 14px 10px;transform:rotate(-1.6deg);box-shadow:0 2px 0 rgba(0,0,0,.12),0 6px 12px rgba(0,0,0,.12);position:relative;z-index:1}
+.label::before{content:"";position:absolute;top:-8px;left:50%;width:70px;height:18px;transform:translateX(-50%) rotate(2deg);background:rgba(255,246,214,.75);border:1px solid rgba(200,180,120,.35)}
+.label .k{font-family:var(--f-display);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--orange-d);font-weight:500}
+.label .big{white-space:nowrap;font-family:var(--f-hand);font-weight:700;font-size:clamp(30px,4.6vh,42px);line-height:1;color:var(--green);margin:3px 0 1px}
+.label .sub{font-family:var(--f-hand);font-size:clamp(19px,2.6vh,23px);line-height:1.1;color:#334A3C}
+.label .rl{border-bottom:1.5px solid #D9DFE7;height:8px}
+.cover .d{font-size:14px;margin:0;position:relative;z-index:1;color:#DCEBE1}
+.nb.o .cover .d{color:#4A2A05}
+.open{white-space:nowrap;margin-top:auto;position:relative;z-index:1;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:#FFFEF9;color:var(--green);text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:8px 16px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.open:hover{background:#fff}
+.nb.o .open{color:#6B3A07}
+.spiral{position:relative;background:linear-gradient(90deg,#0F3820 0 50%,#EFEADF 50% 100%)}
+.nb.o .spiral{background:linear-gradient(90deg,#C96E0C 0 50%,#EFEADF 50% 100%)}
+.spiral::before{content:"";position:absolute;inset:14px 0;background:radial-gradient(circle at 7px 50%,#2B2B26 0 3px,transparent 3.5px) 0 0/30px 22px repeat-y,radial-gradient(circle at 23px 50%,#2B2B26 0 3px,transparent 3.5px) 0 0/30px 22px repeat-y}
+.spiral::after{content:"";position:absolute;inset:14px 1px;background:radial-gradient(ellipse 13px 5px at 50% 50%,transparent 0 8.5px,#B9BDB6 9px 11px,#7E837C 11.5px 12.5px,transparent 13px) 0 0/28px 22px repeat-y}
+.page{background:var(--paper);border-radius:4px 12px 12px 4px;padding:calc(var(--line) * .5) 18px 10px 54px;position:relative;display:flex;flex-direction:column;min-height:0;
+  background-image:linear-gradient(90deg,transparent 0 38px,var(--margin) 38px 39.5px,transparent 39.5px),repeating-linear-gradient(180deg,transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line));
+  background-position:0 0,0 calc(var(--line) * .5);box-shadow:3px 3px 0 -1px #F3EEE2,6px 6px 0 -2px #E7E0CF}
+.ribbon{position:absolute;top:-6px;right:28px;width:14px;height:56px;background:var(--orange);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.nb.o .ribbon{background:var(--green-2)}
+.page h2{font-family:var(--f-hand);font-weight:700;font-size:calc(var(--line) * 1.15);line-height:var(--line);height:var(--line);margin:0 0 calc(var(--line) * .5);color:var(--green)}
+.idx{list-style:none;margin:0;padding:0}
+.idx a{display:flex;align-items:baseline;gap:8px;text-decoration:none;height:var(--line);line-height:var(--line);border-radius:4px;position:relative}
+.idx a:hover{background:rgba(242,140,30,.13)}
+.idx .n{font-family:var(--f-hand);font-weight:700;font-size:calc(var(--line) * .82);color:var(--orange-d);position:absolute;left:-50px;width:36px;text-align:right}
+.idx .tt{font-family:var(--f-hand);font-size:calc(var(--line) * .8);color:#22304A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:84%}
+.idx .dots{flex:1;border-bottom:2px dotted #A9B4C2;transform:translateY(-6px);min-width:12px}
+.idx .go{font-family:var(--f-hand);font-size:calc(var(--line) * .78);color:var(--green-2);font-weight:700}
+.idx .x .tt{color:var(--green);font-weight:700}
+.idx .x .n{color:var(--green-2)}
+.page .foot{font-family:var(--f-hand);font-size:calc(var(--line) * .68);color:#7A8796;height:var(--line);line-height:var(--line);margin-top:auto}
+/* pósits */
+.board{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.board h2{font-family:var(--f-hand);font-weight:700;color:var(--green);font-size:30px;line-height:1;margin:0;transform:rotate(-3deg)}
+.board h2 small{display:block;font-family:var(--f-body);font-weight:400;font-size:12.5px;color:var(--muted);transform:none;margin-top:4px}
+.notes{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+.notes li{background:#FFE98A;padding:12px 9px 8px;position:relative;box-shadow:0 8px 10px -6px rgba(80,60,0,.35),0 1px 2px rgba(80,60,0,.2);transform:rotate(-2deg);display:flex;flex-direction:column;min-height:clamp(74px,12vh,104px)}
+.notes li:nth-child(3n+2){transform:rotate(1.6deg);background:#FFE07A}
+.notes li:nth-child(3n){transform:rotate(-.6deg);background:#FFEC99}
+.notes li:nth-child(4n){background:#FFD9B0}
+.notes li::before{content:"";position:absolute;top:-8px;left:50%;width:44px;height:15px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.55);border:1px solid rgba(180,170,140,.3)}
+.notes .n{font-family:var(--f-hand);font-weight:700;font-size:26px;line-height:1;color:#6B4E00}
+.notes .tt{font-family:var(--f-hand);font-size:17px;line-height:1.05;color:#3B2E05;margin-top:2px}
+.notes .soon{margin-top:auto;padding-top:4px;font-family:var(--f-hand);font-size:16px;color:var(--orange-d);font-weight:700}
+.note{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:1100px){.notes{grid-template-columns:repeat(5,minmax(0,1fr))}.hint{display:none}.top{grid-template-columns:auto 1fr}}
+@media (max-width:900px){
+  body{display:block}
+  .books{grid-template-columns:minmax(0,1fr)}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .notes{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+  .ttl{border-left:0;padding-left:0}
+  .top{grid-template-columns:minmax(0,1fr);gap:8px}
+  :root{--line:30px}
+}
+@media (max-width:520px){
+  .nb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 30px auto}
+  .cover{border-radius:12px 12px 4px 4px}
+  .cover::after{border-radius:8px 8px 2px 2px}
+  .spiral{background:linear-gradient(180deg,#0F3820 0 50%,#EFEADF 50% 100%)}
+  .nb.o .spiral{background:linear-gradient(180deg,#C96E0C 0 50%,#EFEADF 50% 100%)}
+  .spiral::before{inset:0 14px;background:radial-gradient(circle at 50% 7px,#2B2B26 0 3px,transparent 3.5px) 0 0/22px 30px repeat-x,radial-gradient(circle at 50% 23px,#2B2B26 0 3px,transparent 3.5px) 0 0/22px 30px repeat-x}
+  .spiral::after{inset:1px 14px;background:radial-gradient(ellipse 5px 13px at 50% 50%,transparent 0 8.5px,#B9BDB6 9px 11px,#7E837C 11.5px 12.5px,transparent 13px) 0 0/22px 28px repeat-x}
+  .page{border-radius:4px 4px 12px 12px}
+}
+@media (prefers-reduced-motion:reduce){.nb,.open{transition:none}.nb:hover,.nb.o:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">
+      <svg width="44" height="39" viewBox="0 0 52 46" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset=".55" stop-color="#F28C1E"/><stop offset="1" stop-color="#E06000"/></linearGradient></defs>
+        <path d="M26 2 L50 13 L26 24 L2 13 Z" fill="#fff"/><path d="M11 19 L26 26.5 L41 19 L41 27 L26 41 L11 27 Z" fill="url(#lg)"/>
+        <path d="M44.5 15 L44.5 30" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="44.5" cy="32" r="2.6" fill="#fff"/>
+      </svg>
+      <div><div class="w">Master<b>Pol</b></div><div class="t">Formación y oposiciones</div></div>
+    </div>
+    <div class="ttl"><h1>Cuadernos de ejercicios</h1><span class="eyebrow">Inglés · Oposición a Guardia Civil</span></div>
+    <p class="hint">Abre un cuaderno y elige la sesión. Los ejercicios se corrigen al momento.</p>
+  </div>
+</header>
+<main>
+ <div class="books">
+  <article class="nb" aria-labelledby="c1">
+    <div class="cover">
+      <div class="brand">
+        <svg width="38" height="34" viewBox="0 0 52 46" aria-hidden="true"><path d="M26 2 L50 13 L26 24 L2 13 Z" fill="#fff"/><path d="M11 19 L26 26.5 L41 19 L41 27 L26 41 L11 27 Z" fill="#F28C1E"/><path d="M44.5 15 L44.5 30" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="44.5" cy="32" r="2.6" fill="#fff"/></svg>
+        <div><div class="w">Master<b>Pol</b></div><div class="t">Formación y oposiciones</div></div>
+      </div>
+      <div class="label"><div class="k">Inglés · Guardia Civil</div><div class="big" id="c1">Cuaderno I</div><div class="sub">Sesiones 1 a 8 + repaso</div><div class="rl"></div></div>
+      <p class="d">Del verbo to be al futuro, con repaso de todos los tiempos.</p>
+      <a class="open" href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7">Abrir el cuaderno I <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="spiral" aria-hidden="true"></div>
+    <div class="page">
+      <span class="ribbon" aria-hidden="true"></span>
+      <h2>Índice</h2>
+      <ul class="idx">
+        <li><a href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#sesion-1"><span class="n">1</span><span class="tt">To be, pronombres y have got</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#sesion-2"><span class="n">2</span><span class="tt">Presente simple</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#sesion-3"><span class="n">3</span><span class="tt">Presente continuo</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#sesion-4"><span class="n">4</span><span class="tt">Contables y cuantificadores</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#sesion-5"><span class="n">5</span><span class="tt">Pasado simple y adjetivos</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#sesion-6"><span class="n">6</span><span class="tt">Present perfect</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#sesion-7"><span class="n">7</span><span class="tt">Pasado continuo</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#sesion-8"><span class="n">8</span><span class="tt">El futuro</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="x" href="https://claude.ai/artifact/2euETj5CmaKW7riSbSPzb7#repaso-tiempos"><span class="n">R</span><span class="tt">Repaso: todos los tiempos</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+      </ul>
+      <div class="foot">8 fichas + repaso final</div>
+    </div>
+  </article>
+
+  <article class="nb o" aria-labelledby="c2">
+    <div class="cover">
+      <div class="brand">
+        <svg width="38" height="34" viewBox="0 0 52 46" aria-hidden="true"><path d="M26 2 L50 13 L26 24 L2 13 Z" fill="#fff"/><path d="M11 19 L26 26.5 L41 19 L41 27 L26 41 L11 27 Z" fill="#174D2E"/><path d="M44.5 15 L44.5 30" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="44.5" cy="32" r="2.6" fill="#fff"/></svg>
+        <div><div class="w">Master<b>Pol</b></div><div class="t">Formación y oposiciones</div></div>
+      </div>
+      <div class="label"><div class="k">Inglés · Guardia Civil</div><div class="big" id="c2">Cuaderno II</div><div class="sub">Sesiones 9 a 11 + simulacro</div><div class="rl"></div></div>
+      <p class="d">Condicionales, modales y used to, con preguntas reales de examen.</p>
+      <a class="open" href="https://claude.ai/artifact/EGWFB8hcVq5YUhCXy987RE">Abrir el cuaderno II <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="spiral" aria-hidden="true"></div>
+    <div class="page">
+      <span class="ribbon" aria-hidden="true"></span>
+      <h2>Índice</h2>
+      <ul class="idx">
+        <li><a href="https://claude.ai/artifact/EGWFB8hcVq5YUhCXy987RE#sesion-9"><span class="n">9</span><span class="tt">Condicionales 0 y 1</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/EGWFB8hcVq5YUhCXy987RE#sesion-10"><span class="n">10</span><span class="tt">Modales y adverbios</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="https://claude.ai/artifact/EGWFB8hcVq5YUhCXy987RE#sesion-11"><span class="n">11</span><span class="tt">May, might y used to</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="x" href="https://claude.ai/artifact/EGWFB8hcVq5YUhCXy987RE#simulacro"><span class="n">S</span><span class="tt">Simulacro de las sesiones 9 a 11</span><span class="dots"></span><span class="go" aria-hidden="true">→</span></a></li>
+      </ul>
+      <div class="foot">3 fichas + simulacro final</div>
+    </div>
+  </article>
+ </div>
+
+  <section class="board" aria-labelledby="pt">
+    <h2 id="pt">Próximas<br>fichas<small>Se irán añadiendo</small></h2>
+    <ul class="notes">
+      <li><span class="n">12</span><span class="tt">Repaso y simulacro</span><span class="soon">Pronto</span></li>
+      <li><span class="n">13</span><span class="tt">Past perfect, say / tell, make / do</span><span class="soon">Pronto</span></li>
+      <li><span class="n">14</span><span class="tt">Condicional 2 y gerundio o infinitivo</span><span class="soon">Pronto</span></li>
+      <li><span class="n">15</span><span class="tt">Condicional 3 y conectores de finalidad</span><span class="soon">Pronto</span></li>
+      <li><span class="n">16</span><span class="tt">Relativos y phrasal verbs</span><span class="soon">Pronto</span></li>
+      <li><span class="n">17</span><span class="tt">La pasiva I</span><span class="soon">Pronto</span></li>
+      <li><span class="n">18</span><span class="tt">La pasiva II y have something done</span><span class="soon">Pronto</span></li>
+      <li><span class="n">19</span><span class="tt">Estilo indirecto</span><span class="soon">Pronto</span></li>
+      <li><span class="n">20</span><span class="tt">Repaso final y simulacro</span><span class="soon">Pronto</span></li>
+    </ul>
+  </section>
+  <p class="note">Tus respuestas se guardan en el navegador en el que hagas los ejercicios.</p>
+</main>
+</body>
+</html>
